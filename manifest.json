@@ -4,7 +4,7 @@
     {
       "id": "20-day-seo-boost",
       "displayName": "20 Day SEO Boost",
-      "slug": "steady-seo",
+      "slug": "20-day-seo-boost",
       "category": "core",
       "subBrand": "Steady Wins",
       "addOn": false,
@@ -44,7 +44,7 @@
     {
       "id": "hard-hitting-guest-posts",
       "displayName": "Hard Hitting Guest Posts",
-      "slug": "steady-plus",
+      "slug": "hard-hitting-guest-posts",
       "category": "links",
       "subBrand": "Straight Up",
       "addOn": false,
@@ -84,7 +84,7 @@
     {
       "id": "new-links-all-month",
       "displayName": "New Links All Month",
-      "slug": "links-all-month",
+      "slug": "new-links-all-month",
       "category": "links",
       "subBrand": "Steady On",
       "addOn": false,
@@ -104,7 +104,7 @@
     {
       "id": "nitrous-seo-addon",
       "displayName": "Nitrous SEO Add-on",
-      "slug": "nitros",
+      "slug": "nitrous-seo-addon",
       "category": "core",
       "subBrand": "Steady Wins",
       "addOn": true,
@@ -144,7 +144,7 @@
     {
       "id": "easy-seo-quick-wins",
       "displayName": "Easy SEO Quick Wins",
-      "slug": "quick-wins",
+      "slug": "easy-seo-quick-wins",
       "category": "strategy",
       "subBrand": "Steady Wins",
       "addOn": false,
@@ -164,7 +164,7 @@
     {
       "id": "the-pbn-network-whip",
       "displayName": "The PBN Network Whip",
-      "slug": "pbn-network",
+      "slug": "the-pbn-network-whip",
       "category": "links",
       "subBrand": "Steady Wins",
       "addOn": false,

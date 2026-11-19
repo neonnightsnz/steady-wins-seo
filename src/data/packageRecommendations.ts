@@ -20,47 +20,47 @@ export const packageRecommendations: Record<string, RecommendationConfig> = {
   '20-day-seo-boost': {
     blurb: 'One-time, 20-day link campaign',
     complementary: ['keywords-that-rank', 'content-that-ranks'],
-    related: ['links-all-month', 'steady-plus', 'seo-perfect-storm'],
+    related: ['new-links-all-month', 'hard-hitting-guest-posts', 'seo-perfect-storm'],
   },
   'content-that-ranks': {
     blurb: 'One-time content package',
-    complementary: ['keywords-that-rank', 'links-all-month'],
-    related: ['quick-wins', 'seo-perfect-storm', '20-day-seo-boost'],
+    complementary: ['keywords-that-rank', 'new-links-all-month'],
+    related: ['easy-seo-quick-wins', 'seo-perfect-storm', '20-day-seo-boost'],
   },
-  'steady-plus': {
+  'hard-hitting-guest-posts': {
     blurb: 'Guest post placements',
     complementary: ['content-that-ranks', 'keywords-that-rank'],
-    related: ['20-day-seo-boost', 'links-all-month', 'pbn-network'],
+    related: ['20-day-seo-boost', 'new-links-all-month', 'the-pbn-network-whip'],
   },
   'keywords-that-rank': {
     blurb: 'One-time keyword strategy',
     complementary: ['content-that-ranks', '20-day-seo-boost'],
-    related: ['quick-wins', 'seo-perfect-storm', 'steady-plus'],
+    related: ['easy-seo-quick-wins', 'seo-perfect-storm', 'hard-hitting-guest-posts'],
   },
-  'links-all-month': {
+  'new-links-all-month': {
     blurb: 'Recurring monthly link building',
     complementary: ['content-that-ranks', 'keywords-that-rank'],
-    related: ['20-day-seo-boost', 'steady-plus', 'seo-perfect-storm'],
+    related: ['20-day-seo-boost', 'hard-hitting-guest-posts', 'seo-perfect-storm'],
   },
-  nitros: {
+  'nitrous-seo-addon': {
     blurb: 'Existing-customer add-on',
     complementary: ['keywords-that-rank', 'content-that-ranks'],
-    related: ['links-all-month', '20-day-seo-boost', 'seo-perfect-storm'],
+    related: ['new-links-all-month', '20-day-seo-boost', 'seo-perfect-storm'],
   },
   'seo-perfect-storm': {
     blurb: 'Monthly audit, strategy, content and link campaign',
-    complementary: ['steady-plus', 'pbn-network'],
-    related: ['20-day-seo-boost', 'links-all-month', 'quick-wins'],
+    complementary: ['hard-hitting-guest-posts', 'the-pbn-network-whip'],
+    related: ['20-day-seo-boost', 'new-links-all-month', 'easy-seo-quick-wins'],
   },
-  'quick-wins': {
+  'easy-seo-quick-wins': {
     blurb: 'One-time optimization for pages already ranking',
-    complementary: ['content-that-ranks', 'links-all-month'],
+    complementary: ['content-that-ranks', 'new-links-all-month'],
     related: ['keywords-that-rank', 'seo-perfect-storm', '20-day-seo-boost'],
   },
-  'pbn-network': {
+  'the-pbn-network-whip': {
     blurb: 'Private-network links priced per link',
     complementary: ['keywords-that-rank', 'content-that-ranks'],
-    related: ['steady-plus', '20-day-seo-boost', 'links-all-month'],
+    related: ['hard-hitting-guest-posts', '20-day-seo-boost', 'new-links-all-month'],
   },
 };
 
@@ -75,7 +75,7 @@ export interface RecommendedPackage {
   badge?: string;
 }
 
-const excludedRecommendationSlugs = new Set(['nitros']);
+const excludedRecommendationSlugs = new Set(['nitrous-seo-addon']);
 
 export function getPackageRecommendations(slug: string, intent: RecommendationIntent): RecommendedPackage[] {
   const current = packages.find((item) => item.slug === slug);
@@ -83,9 +83,7 @@ export function getPackageRecommendations(slug: string, intent: RecommendationIn
 
   const explicit = packageRecommendations[slug]?.[intent];
   const fallback =
-    intent === 'related'
-      ? packages.filter((item) => item.category === current.category).map((item) => item.slug)
-      : [];
+    intent === 'related' ? packages.filter((item) => item.category === current.category).map((item) => item.slug) : [];
   const candidates = explicit ?? fallback;
   const limit = intent === 'complementary' ? 2 : 3;
 

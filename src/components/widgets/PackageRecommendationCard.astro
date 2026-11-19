@@ -38,7 +38,9 @@ const { item } = Astro.props;
     background: color-mix(in srgb, var(--aw-color-bg-page) 92%, var(--aw-color-text-default) 8%);
     color: var(--aw-color-text-default);
     text-decoration: none;
-    transition: border-color 160ms ease, transform 160ms ease;
+    transition:
+      border-color 160ms ease,
+      transform 160ms ease;
   }
   .recommendation-card:hover {
     border-color: var(--recommendation-accent);

@@ -1,0 +1,26 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import CheckoutPanel from '~/components/widgets/CheckoutPanel.astro';
+import { checkoutProducts } from '~/data/checkout';
+
+export function getStaticPaths() {
+  return checkoutProducts.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props as { product: (typeof checkoutProducts)[number] };
+---
+
+<Layout
+  metadata={{
+    title: `Checkout: ${product.name}`,
+    description: product.summary,
+    robots: { index: false, follow: false },
+  }}
+>
+  <div class="sw-shell">
+    <CheckoutPanel product={product} />
+  </div>
+</Layout>

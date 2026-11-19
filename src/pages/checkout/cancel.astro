@@ -1,0 +1,28 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+---
+
+<Layout
+  metadata={{
+    title: 'Checkout cancelled',
+    description: 'Your Steady Wins checkout was cancelled.',
+    robots: { index: false, follow: false },
+  }}
+>
+  <div class="sw-shell">
+    <header class="sw-page-intro">
+      <p class="sw-eyebrow">Nothing was charged</p>
+      <h1 class="sw-page-title">Checkout cancelled.</h1>
+      <p class="sw-lead">
+        You closed Stripe before paying, so no payment was taken and nothing was started. You can pick up where you left
+        off whenever you're ready.
+      </p>
+    </header>
+    <section class="sw-content pt-0">
+      <h2>Still deciding?</h2>
+      <p>Compare the packages again, or send a brief and we'll point you at the right starting point.</p>
+      <a class="sw-button" href="/services">Compare the packages ↗︎</a>
+      <a class="sw-text-link" href="/contact">Build my growth brief ↗︎</a>
+    </section>
+  </div>
+</Layout>

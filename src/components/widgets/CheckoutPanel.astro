@@ -1,0 +1,312 @@
+---
+import { formatAmount, type CheckoutProduct } from '~/data/checkout';
+
+interface Props {
+  product: CheckoutProduct;
+}
+
+const { product } = Astro.props;
+const isRecurring = product.kind === 'recurring';
+const upsells = product.upsells;
+---
+
+<div class="checkout" data-checkout data-kind={product.kind} data-slug={product.slug}>
+  <div class="checkout-grid">
+    <div class="checkout-summary">
+      <p class="checkout-eyebrow">{isRecurring ? 'Recurring package' : 'One-off package'}</p>
+      <h1 class="checkout-title">{product.name}</h1>
+      <p class="checkout-lede">{product.summary}</p>
+
+      <ul class="checkout-includes">
+        {product.includes.map((entry) => <li>{entry}</li>)}
+      </ul>
+
+      <dl class="checkout-terms">
+        <div>
+          <dt>Billing</dt>
+          <dd>
+            {
+              isRecurring
+                ? `${formatAmount(product.amount)} per month. Cancel anytime.`
+                : `${formatAmount(product.amount)} once.`
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>Currency</dt>
+          <dd>NZD, processed by Stripe.</dd>
+        </div>
+        <div>
+          <dt>Before work starts</dt>
+          <dd>We confirm scope in writing after payment.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <aside class="checkout-card">
+      <div class="checkout-price">
+        <strong>{formatAmount(product.amount)}</strong>
+        <span>{isRecurring ? 'per month' : 'one-time'}</span>
+      </div>
+
+      {
+        upsells.length > 0 && (
+          <fieldset class="checkout-upsells">
+            <legend>Add to your order</legend>
+            {upsells.map((upsell) => (
+              <label class="checkout-upsell">
+                <input type="checkbox" name="upsell" value={upsell.id} data-upsell />
+                <span class="checkout-upsell-body">
+                  <strong>
+                    {upsell.name} <em>+{formatAmount(upsell.amount)}</em>
+                  </strong>
+                  <span>{upsell.description}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        )
+      }
+
+      <button class="sw-button checkout-submit" type="button" data-checkout-submit>
+        {isRecurring ? 'Start subscription' : 'Continue to payment'}
+      </button>
+      <p class="checkout-note">You will be taken to Stripe to pay securely.</p>
+      <p class="checkout-status" role="status" aria-live="polite" data-checkout-status></p>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .checkout {
+    padding-block: 56px 96px;
+  }
+  .checkout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .checkout-eyebrow {
+    margin: 0 0 10px;
+    color: var(--aw-color-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .checkout-title {
+    margin: 0 0 16px;
+    color: var(--aw-color-text-heading);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 820;
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+  }
+  .checkout-lede {
+    max-width: 54ch;
+    margin: 0 0 28px;
+    color: var(--aw-color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  .checkout-includes {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .checkout-includes li {
+    position: relative;
+    padding-left: 26px;
+    line-height: 1.5;
+  }
+  .checkout-includes li::before {
+    position: absolute;
+    left: 0;
+    color: var(--aw-color-accent);
+    content: '✓';
+    font-weight: 800;
+  }
+  .checkout-terms {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding-top: 26px;
+    border-top: 1px solid var(--sw-border);
+  }
+  .checkout-terms div {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .checkout-terms dt {
+    color: var(--aw-color-text-heading);
+    font-weight: 700;
+  }
+  .checkout-terms dd {
+    margin: 0;
+    color: var(--aw-color-text-muted);
+    line-height: 1.55;
+  }
+  .checkout-card {
+    position: sticky;
+    top: 96px;
+    padding: 28px;
+    border: 1px solid var(--sw-border);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--aw-color-bg-page) 92%, var(--aw-color-text-default) 8%);
+  }
+  .checkout-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--sw-border);
+  }
+  .checkout-price strong {
+    color: var(--aw-color-text-heading);
+    font-size: 2.6rem;
+    font-weight: 850;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .checkout-price span {
+    color: var(--aw-color-text-muted);
+    font-size: 0.95rem;
+  }
+  .checkout-upsells {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .checkout-upsells legend {
+    padding: 0 0 12px;
+    color: var(--aw-color-text-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .checkout-upsell {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--sw-border);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .checkout-upsell:has(input:checked) {
+    border-color: var(--aw-color-accent);
+  }
+  .checkout-upsell input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--aw-color-accent);
+  }
+  .checkout-upsell-body {
+    display: grid;
+    gap: 3px;
+  }
+  .checkout-upsell-body strong {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--aw-color-text-heading);
+    font-size: 0.95rem;
+  }
+  .checkout-upsell-body em {
+    color: var(--aw-color-accent);
+    font-style: normal;
+    font-weight: 800;
+  }
+  .checkout-upsell-body span {
+    color: var(--aw-color-text-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .checkout-submit {
+    width: 100%;
+    margin-top: 24px;
+    justify-content: center;
+    text-align: center;
+  }
+  .checkout-note,
+  .checkout-status {
+    margin: 12px 0 0;
+    color: var(--aw-color-text-muted);
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  .checkout-status[data-state='error'] {
+    color: #e8917f;
+  }
+  @media (max-width: 900px) {
+    .checkout-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .checkout-card {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .checkout-terms div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+
+<script>
+  function setupCheckout() {
+    document.querySelectorAll<HTMLElement>('[data-checkout]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const submit = root.querySelector<HTMLButtonElement>('[data-checkout-submit]');
+      const status = root.querySelector<HTMLElement>('[data-checkout-status]');
+      const slug = root.dataset.slug || '';
+      if (!submit) return;
+
+      submit.addEventListener('click', async () => {
+        const upsells = Array.from(root.querySelectorAll<HTMLInputElement>('[data-upsell]:checked')).map(
+          (input) => input.value
+        );
+
+        submit.disabled = true;
+        const label = submit.textContent;
+        submit.textContent = 'Opening Stripe...';
+        if (status) {
+          status.textContent = '';
+          status.removeAttribute('data-state');
+        }
+
+        try {
+          const response = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ slug, upsells }),
+          });
+          const payload = (await response.json()) as { url?: string; error?: string };
+          if (!response.ok || !payload.url) throw new Error(payload.error || 'Checkout could not be started.');
+          window.location.href = payload.url;
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Checkout could not be started.';
+          if (status) {
+            status.textContent = message;
+            status.dataset.state = 'error';
+          }
+          submit.disabled = false;
+          submit.textContent = label;
+        }
+      });
+    });
+  }
+
+  setupCheckout();
+  document.addEventListener('astro:page-load', setupCheckout);
+</script>

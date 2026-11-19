@@ -7,7 +7,7 @@ displayName: "The PBN Network Whip"
 offer: "20% off your first order. Free on-page action plan included with every purchase."
 capacity: "This is hands-on placement work — we only take a limited number of orders at a time to keep every domain match right."
 guarantee: "If you see no keyword movement after 4 weeks and you've followed the on-page action plan, we'll remove the links or keep working until your rankings move — your call."
-cta: "Stop renting shared links that go nowhere. Put our network to work for you. -- # One more guardrail note for whoever ships these live Three pages above reference a specific number that needs a real value plugged in before publishing: 20 Day SEO Boost: confirm 10–15 links is your actual delivery range"
+cta: "Stop renting shared links that go nowhere. Put our network to work for you."
 imageAlt: "The PBN Network Whip — We'll Make It Work"
 ---
 

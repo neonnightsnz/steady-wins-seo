@@ -1,0 +1,30 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+---
+
+<Layout
+  metadata={{
+    title: 'Payment received',
+    description: 'Your Steady Wins payment was received.',
+    robots: { index: false, follow: false },
+  }}
+>
+  <div class="sw-shell">
+    <header class="sw-page-intro">
+      <p class="sw-eyebrow">Payment received</p>
+      <h1 class="sw-page-title">You're in. Here's what happens next.</h1>
+      <p class="sw-lead">
+        Stripe has confirmed your payment and emailed a receipt. Steady Wins will follow up at the email address you
+        used at checkout to confirm scope and start dates.
+      </p>
+    </header>
+    <section class="sw-content pt-0">
+      <h2>Scope comes first.</h2>
+      <p>
+        Your payment reserves the package. Nothing begins until we've confirmed the deliverables, timing and access we
+        need in writing. If the fit isn't right, reply to that email and we'll sort it out.
+      </p>
+      <a class="sw-button" href="/services">Back to the packages ↗︎</a>
+    </section>
+  </div>
+</Layout>

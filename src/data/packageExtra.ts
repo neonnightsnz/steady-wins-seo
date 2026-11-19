@@ -125,7 +125,7 @@ export const packageExtra: Record<string, PackageExtra> = {
       { reviewer: 'christenstefan', text: 'Great service as always!' },
     ],
   },
-  'steady-plus': {
+  'hard-hitting-guest-posts': {
     problems: [
       {
         title: 'Junk sites, nothing gained',
@@ -194,7 +194,7 @@ export const packageExtra: Record<string, PackageExtra> = {
       { reviewer: 'Tradewinds', text: 'Thanks for the insight. I have some work to do' },
     ],
   },
-  'links-all-month': {
+  'new-links-all-month': {
     problems: [
       {
         title: 'One push, short spike',
@@ -227,7 +227,7 @@ export const packageExtra: Record<string, PackageExtra> = {
       { reviewer: 'mattdoubleyoo', text: 'thanks!' },
     ],
   },
-  nitros: {
+  'nitrous-seo-addon': {
     problems: [
       { title: 'Campaign feels slow', body: "You've got the plan running, but it needs more fuel to really move." },
       { title: 'More work, split effort', body: 'Launching a separate build spreads your momentum thin.' },
@@ -287,7 +287,7 @@ export const packageExtra: Record<string, PackageExtra> = {
       { reviewer: 'almuzayanglobal', text: 'Barry is honest seller. your money in safe place' },
     ],
   },
-  'quick-wins': {
+  'easy-seo-quick-wins': {
     problems: [
       {
         title: 'Slowest wins first',
@@ -310,7 +310,7 @@ export const packageExtra: Record<string, PackageExtra> = {
       },
     ],
   },
-  'pbn-network': {
+  'the-pbn-network-whip': {
     problems: [
       {
         title: 'Shared PBNs, diluted links',
