@@ -47,3 +47,37 @@
 - The current contact page downloads a brief; it is not an enquiry submission service. A confirmed email/booking link can be enabled without adding a server.
 - Original social-preview imagery is retained as instructed by the Sites workflow; commission a branded social card separately if desired.
 - Source captures containing cookies and sign-in pages remain local and are excluded from Git publication.
+
+## Post-purchase fulfilment (designed, not built)
+
+Goal: define what happens after a package is purchased — hand off to an AI agent, place an order on SEO Clerk/Fiverr, add the client's URL to a subscription, or fulfil by hand — and make the post-purchase experience the differentiator vs. the Fiverr/agency wall.
+
+### Current reality
+
+- `functions/api/checkout.ts` creates a Stripe Checkout Session and redirects to `/checkout/success`; there is no webhook, order record, or email integration.
+- `/checkout/success` is static and never reads the session.
+- The package brief form posts to `/api/enquiry`, which does not exist (404 in production).
+- Prices live in three places: `src/data/checkout.ts`, `src/data/packages.ts`, `content-source/service-playbook.md`.
+
+### Recommended model
+
+Stripe webhook -> order record -> fulfilment router. Each fulfilment option is a lane the router dispatches to; lanes start manual and gain automation without touching the storefront.
+
+| Package | Proposed lane |
+| --- | --- |
+| 20 Day SEO Boost, New Links All Month, PBN Whip, Guest Posts | Marketplace / VA order (SEO Clerk, Fiverr) via saved SOP |
+| Content That Ranks, Keywords That Rank, Easy SEO Quick Wins | AI agent drafts -> human edits |
+| SEO Perfect Storm (recurring $999) | Human-led, tools assist |
+| Nitrous Add-on | Attach to the parent order (no new lane) |
+
+### Proposed build
+
+1. Stripe webhook (`/api/stripe-webhook`) verifying signature, writing an order record.
+2. Order store on Cloudflare (KV or D1): buyer email, package, intake fields, status.
+3. Routing config (package -> lane -> SOP steps) read by the webhook.
+4. Fix the broken `/api/enquiry` route.
+5. Make `/checkout/success` read the session and state the exact next step.
+
+### Open decision
+
+Lane per package for v1, and whether API/order access exists for SEO Clerk, Fiverr, or the subscription. Default: route everything to "order for human fulfilment" (email + logged queue).

@@ -1,11 +1,14 @@
 // Generates the package hero crops that the package template renders.
 //
-// The 20 Day reference (steady-wins-20-days-seo-boost-hero-crop.jpg, 900x1467)
-// is a text-free portrait crop: subject fills the frame, no baked-in title
-// graphic. Every other package ships only a 1920x1080 promo banner whose left
-// two-thirds is the baked-in title. This script crops each banner to the
-// rightmost window that matches the reference aspect ratio, so the subject is
-// framed the same way and none of the old title artwork survives into the hero.
+// Source of truth is the current "v2" thumbnail artwork (16:9, the newest
+// photo+text export). The baked-in title sits in the left two-thirds, so each
+// banner is cropped to the rightmost window that matches the portrait reference
+// ratio (900:1467, set by the 20 Day SEO Boost crop): the subject is framed the
+// same way on every page and no title artwork survives into the hero.
+//
+// Do NOT point this at the legacy 1920x1080 banners
+// (steady-wins-*-hit-the-button.jpg, *-well-make-it-work.jpg, ...) — those are
+// the old 2022 exports and produce out-of-date hero art.
 //
 // Run: node scripts/build-hero-crops.mjs
 import sharp from 'sharp';
@@ -14,17 +17,14 @@ const SRC = 'public/images/offers';
 const REFERENCE_RATIO = 900 / 1467;
 
 const jobs = [
-  { src: 'green-light-content-that-ranks-hit-green-to-go-up.jpg', out: 'content-that-ranks-hero-crop.jpg' },
-  {
-    src: 'straight-up-hard-hitting-guest-posts-that-push-the-needle.jpg',
-    out: 'hard-hitting-guest-posts-hero-crop.jpg',
-  },
+  { src: 'content-that-ranks-v2.png', out: 'content-that-ranks-hero-crop.jpg' },
+  { src: 'guest-posts-v2.png', out: 'hard-hitting-guest-posts-hero-crop.jpg' },
   { src: 'keywords-that-rank-v2.png', out: 'keywords-that-rank-hero-crop.jpg' },
-  { src: 'steady-on-new-links-all-month-flip-the-switch.jpg', out: 'new-links-all-month-hero-crop.jpg' },
-  { src: 'steady-wins-nitrous-seo-addon-hit-the-nos.jpg', out: 'nitrous-seo-addon-hero-crop.jpg' },
+  { src: 'links-all-month-v2.png', out: 'new-links-all-month-hero-crop.jpg' },
+  { src: 'nitros-v2.png', out: 'nitrous-seo-addon-hero-crop.jpg' },
   { src: 'seo-perfect-storm-v2.png', out: 'seo-perfect-storm-hero-crop.jpg' },
-  { src: 'steady-wins-easy-seo-quick-wins-hit-the-button.jpg', out: 'easy-seo-quick-wins-hero-crop.jpg' },
-  { src: 'the-pbn-network-whip-well-make-it-work.jpg', out: 'the-pbn-network-whip-hero-crop.jpg' },
+  { src: 'quick-wins-v2.png', out: 'easy-seo-quick-wins-hero-crop.jpg' },
+  { src: 'pbn-network-v2.png', out: 'the-pbn-network-whip-hero-crop.jpg' },
 ];
 
 for (const job of jobs) {
